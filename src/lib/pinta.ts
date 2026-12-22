@@ -1,11 +1,14 @@
-const NEXT_PUBLIC_PINATA_JWT = process.env.NEXT_PUBLIC_PINATA_JWT;
-
-if (!NEXT_PUBLIC_PINATA_JWT) {
-  throw new Error("NEXT_PUBLIC_PINATA_JWT is not defined in the environment variables.");
+function requirePinataJwt() {
+  const NEXT_PUBLIC_PINATA_JWT = process.env.NEXT_PUBLIC_PINATA_JWT;
+  if (!NEXT_PUBLIC_PINATA_JWT) {
+    throw new Error("NEXT_PUBLIC_PINATA_JWT is not defined in the environment variables.");
+  }
+  return NEXT_PUBLIC_PINATA_JWT;
 }
 
 export async function pinFileWithPinata(file: File) {
   try {
+    const NEXT_PUBLIC_PINATA_JWT = requirePinataJwt();
     const data = new FormData();
     data.append("file", file);
 
@@ -33,6 +36,7 @@ export async function pinFileWithPinata(file: File) {
 
 export async function pinJsonWithPinata(json: object) {
   try {
+    const NEXT_PUBLIC_PINATA_JWT = requirePinataJwt();
     const data = JSON.stringify({
       pinataContent: json,
       pinataMetadata: {
